@@ -15,7 +15,7 @@
      canPon(closed, t) / chiOptions(closed, t) → [[手から出す2枚]…] / afterCall(closed, melds, t, use, kind) → {closed, melds}
      cpuCall(closed, melds, t, {pon, chi}) → null | {kind, use}（鳴いて向聴数が下がるときだけ）
      payments(pts, winner, from) → [4人の増減]（from＝捨てた人。ツモは null）／newWall(rnd) → 136枚を混ぜた配列／mulberry32(seed) → 乱数
-     役の定義は YAKU 配列（名前・条件・説明は docs/spec.md の役表どおり）。CPU の間は下の script の CPU_MS -->
+     役の定義は YAKU 配列。CPU の間は下の script の CPU_MS -->
 <!-- 注意：題名のドット文字（下の @font-face "TojiTitle"）は「杜氏麻雀」の4字だけに絞って埋め込んである。
      題名を変えたら新しい字は欠けて明朝に化ける。作り直すこと（woff2 にするには brotli が要る。無ければ woff で可）：
      pyftsubset DotGothic16-Regular.ttf --text="<新しい題名>" --flavor=woff --layout-features='' --no-hinting --output-file=title.woff  → base64 にして差し替え -->
@@ -302,12 +302,12 @@ body.top header h1,body.top #yk,body.top #mid,body.top #bar,body.top #hand{visib
   <button class="link" id="ylClose" type="button">とじる</button>
 </div></div>
 <script id="logic">
-// ===== 牌（工程名は toji-solitaire/docs/process_verification.md の確定案。一字も変えない） =====
+// ===== 牌 =====
 // 番号 0〜33：0〜8 紅1〜9／9〜17 緑1〜9／18〜26 藍1〜9／27〜30 風牌（上槽・濾過・火入れ・貯蔵）／31〜33 三元牌（米・米こうじ・水）
 const NUMS = ["精米","洗米","浸漬","蒸し","製麹","酒母","初添","仲添","留添"];
 const HONORS = ["上槽","濾過","火入れ","貯蔵","米","米こうじ","水"];
 const TANKS = ["紅","緑","藍"];   // 色に醸造上の意味は持たせない（一号・二号・三号）
-// ===== 役（名前・条件・説明・点はここだけ。docs/spec.md の役表どおり・一字も変えない。cond は画面の言い方で判定は test説明「なし」は note:"" ） =====
+// ===== 役（名前・条件・説明・点はここだけ。一字も変えない。cond は画面の言い方で判定は test説明「なし」は note:"" ） =====
 // test(c) の c：{counts:全34種の枚数（鳴いた組も含む）, sets:[{kind,r,open}]×4, pair:r, special}。数を返す（0＝つかない・n＝n回）
 // man:true は役満（他の役と足さない）
 const isHonor = t => t >= 27;
